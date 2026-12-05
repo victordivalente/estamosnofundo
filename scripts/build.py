@@ -722,15 +722,16 @@ def bake_html(answer: str) -> None:
         log(f"aviso: {HTML_PATH} ainda não existe; JSON gerado assim mesmo")
         return
     html = HTML_PATH.read_text(encoding="utf-8")
+    # The hero answer is an <a id="answer"> (it used to be a <p>).
     new, n = re.subn(
-        r'(<p id="answer">)(.*?)(</p>)',
+        r'(<a\b[^>]*\bid="answer"[^>]*>)(.*?)(</a>)',
         lambda m: m.group(1) + answer + m.group(3),
         html,
         count=1,
         flags=re.S,
     )
     if n != 1:
-        log("aviso: não achei o marcador <p id=\"answer\"> em index.html")
+        log("aviso: não achei o marcador <a id=\"answer\"> em index.html")
         return
     if new != html:
         HTML_PATH.write_text(new, encoding="utf-8")

@@ -36,9 +36,11 @@
     }
     #answer {
       font-weight: 700;
-      font-size: clamp(5.5rem, 23vw, 11.5rem);
+      /* 41vw fits NÃO on a 360px screen; 46vh keeps the credit clear on short windows. */
+      font-size: clamp(5.5rem, min(41vw, 46vh), 36rem);
       line-height: 0.9;
       letter-spacing: -0.04em;
+      white-space: nowrap;
       color: #111;
       text-decoration: none;
       cursor: pointer;
