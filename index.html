@@ -36,8 +36,8 @@
     }
     #answer {
       font-weight: 700;
-      /* 41vw fits NÃO on a 360px screen; 46vh keeps the credit clear on short windows. */
-      font-size: clamp(5.5rem, min(41vw, 46vh), 36rem);
+      /* ~1.5× o original: 34vw ≈ 128px em 375px; 34.5vh ≈ 276px em 800px de altura; 17.5rem segura telas altas em 280px. */
+      font-size: clamp(5.5rem, min(34vw, 34.5vh), 17.5rem);
       line-height: 0.9;
       letter-spacing: -0.04em;
       white-space: nowrap;
